@@ -1,6 +1,6 @@
 -module(day_1).
--include_lib("eunit/include/eunit.hrl").
 -export([part_1/1, part_2/1]).
+-include_lib("eunit/include/eunit.hrl").
 
 
 -spec part_1(Lines :: [binary()]) -> integer().
@@ -54,9 +54,9 @@ frequency_count(List) ->
 ]).
 -spec part_1_test() -> none().
 part_1_test() ->
-    ?_assert(part_1(?INPUT) =:= 186276).
+    ?assertEqual(part_1(?INPUT), 186276).
 
 
 -spec part_2_test() -> none().
-    part_2_test() ->
-        ?_assert(part_2(?INPUT) =:= 193050).
+part_2_test() ->
+    ?assertEqual(part_2(?INPUT), 193050).
