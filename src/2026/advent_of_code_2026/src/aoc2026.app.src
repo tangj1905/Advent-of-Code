@@ -1,0 +1,13 @@
+{application, aoc2026, [
+    {description, "Solutions for Advent of Code 2026, written in Erlang."},
+    {vsn, "0.1.0"},
+    {registered, []},
+    {applications, [
+        kernel,
+        stdlib
+    ]},
+    {env, []},
+    {modules, []},
+    {licenses, ["Apache-2.0"]},
+    {links, []}
+ ]}.
