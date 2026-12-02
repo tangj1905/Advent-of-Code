@@ -7,8 +7,8 @@ main([Day, Part]) ->
     io:setopts([binary]),
     Mod = list_to_existing_atom("day_" ++ Day),
     Res = case Part of
-        "1" -> Mod:solve_part_1(read_lines());
-        "2" -> Mod:solve_part_2(read_lines());
+        "1" -> Mod:part_1(read_lines());
+        "2" -> Mod:part_2(read_lines());
         _   ->
             io:put_chars(standard_error, <<"Only parts 1 or 2 are supported.">>),
             halt(1)
