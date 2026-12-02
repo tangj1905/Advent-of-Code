@@ -3,7 +3,8 @@ Advent of Code 2026
 
 My Advent of Code solutions for 2026! Written in Erlang using [Rebar3](https://rebar3.org/) for project management.
 
-Build
------
+## Usage
 
-    $ rebar3 compile
+Run `rebar3 escriptize` to generate an escript executable. This is placed under `./_build/default/bin/aoc2026` by default.
+
+After generating the escript, use `echo "<INPUT>" | ./_build/default/bin/aoc2026 <day> <part>` to run the solution. Inputs are expected to be piped via stdin.
