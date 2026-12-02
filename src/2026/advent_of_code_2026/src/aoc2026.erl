@@ -6,16 +6,17 @@ main([Day, Part]) ->
     application:load(aoc2026),
     io:setopts([binary]),
     Mod = list_to_existing_atom("day_" ++ Day),
-    Res = case Part of
-        "1" -> Mod:part_1(read_lines());
-        "2" -> Mod:part_2(read_lines());
+    {Time, Res} = case Part of
+        "1" -> timer:tc(Mod, part_1, [read_lines()], microsecond);
+        "2" -> timer:tc(Mod, part_2, [read_lines()], microsecond);
         _   ->
-            io:put_chars(standard_error, <<"Only parts 1 or 2 are supported.">>),
+            io:put_chars(standard_error, <<"Only parts 1 or 2 are supported.~n">>),
             halt(1)
     end,
-    io:format(<<"~b\n">>, [Res]);
+    io:format(<<"Solution: ~b~n">>, [Res]),
+    io:format(<<"Finished in ~b us~n">>, [Time]);
 main(_) ->
-    io:put_chars(standard_error, <<"Usage: <day> <part>\n">>),
+    io:put_chars(standard_error, <<"Usage: <day> <part>~n">>),
     halt(1).
 
 
