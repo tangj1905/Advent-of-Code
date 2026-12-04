@@ -10,13 +10,13 @@ main([Day, Part]) ->
         "1" -> timer:tc(Mod, part_1, [read_lines()], microsecond);
         "2" -> timer:tc(Mod, part_2, [read_lines()], microsecond);
         _   ->
-            io:put_chars(standard_error, <<"Only parts 1 or 2 are supported.~n">>),
+            io:format(standard_error, <<"Only parts 1 or 2 are supported.~n">>, []),
             halt(1)
     end,
     io:format(<<"Solution: ~b~n">>, [Res]),
     io:format(<<"Finished in ~b us~n">>, [Time]);
 main(_) ->
-    io:put_chars(standard_error, <<"Usage: <day> <part>~n">>),
+    io:format(standard_error, <<"Usage: <day> <part>~n">>, []),
     halt(1).
 
 
@@ -26,7 +26,7 @@ read_lines(Acc) ->
     case io:get_line("") of
         eof -> lists:reverse(Acc);
         {error, Err} ->
-            io:put_chars(standard_error, Err),
+            io:format(standard_error, Err, []),
             halt(1);
         Line ->
             S = string:trim(Line),
