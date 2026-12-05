@@ -14,7 +14,7 @@ main([Day, Part]) ->
             halt(1)
     end,
     io:format(<<"Solution: ~b~n">>, [Res]),
-    io:format(<<"Finished in ~b us~n">>, [Time]);
+    io:format(<<"Finished in ~.3f s~n">>, [Time / 1000000]);
 main(_) ->
     io:format(standard_error, <<"Usage: <day> <part>~n">>, []),
     halt(1).
