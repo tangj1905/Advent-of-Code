@@ -19,12 +19,15 @@ part_1([Line]) ->
 %% Same idea here, but we also filter off elements exceeding 10000:
 part_2([Line]) ->
     Actions = [parse(B) || B <- binary:split(Line, <<" ">>, [global, trim_all])],
-    Next = fun (Acc) ->
-        Acc1 = lists:usort(Acc ++ [Res || X <- Acc, A <- Actions, Res <- [A(X)], Res =< 9999]),
-        if Acc1 =:= Acc -> stop; true -> Acc1 end
+    Next = fun ({Seen, Acc}) ->
+        Acc1 = lists:usort([Res || X <- Acc,
+                                   A <- Actions,
+                                   Res <- [A(X)],
+                                   Res =< 9999 andalso not sets:is_element(Res, Seen)]),
+        case Acc1 of [] -> stop; _ -> {sets:union(Seen, sets:from_list(Acc1, [{version, 2}])), Acc1} end
     end,
-    Results = iterate([0], Next),
-    lists:sum(Results).
+    {Results, _} = iterate({sets:from_list([0], [{version, 2}]), [0]}, Next),
+    sets:fold(fun erlang:'+'/2, 0, Results).
 
 
 -spec parse(Button :: binary()) -> Action :: fun((integer()) -> integer()).
