@@ -12,19 +12,24 @@
 
 
 -spec part_1(Lines :: [binary()]) -> integer().
-%% Start from vertices with in-degree <= 2 and gradually eliminate from the outside.
-%% Not really a functional solution (since digraphs are implemented via ETS)
-%% but you gotta work with what you've got
+%% Given the graph, we need to label the vertices with their grid coordinates.
+%% We can just find the center point after that:
 part_1(Lines) ->
     G = to_graph(Lines),
-    C = center(G),
-    digraph:delete(G),
-    binary_to_integer(C).
+    G1 = with_coordinates(G),
+    L = trunc(math:sqrt(digraph:no_vertices(G))),
+    C = {L div 2, L div 2},
+    {value, Center} = lists:search(
+        fun (V) -> case digraph:vertex(G1, V) of {_, C} -> true; _ -> false end end,
+        digraph:vertices(G1)
+    ),
+    digraph:delete(G1),
+    binary_to_integer(Center).
 
 
 -spec part_2(Lines :: [binary()]) -> {integer(), integer()}.
-%% Given the graph, we need to fill the vertices with a logical coordinate system.
-%% Then we can construct a transform matrix that'll map light 2026 back to its actual position:
+%% Same grid construction as above, but we'll also have to construct
+%% a transform matrix that'll map light en we can 2026 back to its actual position:
 part_2(Lines) ->
     G = to_graph(Lines),
     G1 = with_coordinates(G),
@@ -62,17 +67,6 @@ to_graph(Lines) ->
     lists:foreach(fun (V) -> digraph:add_vertex(G, V) end, Vertices),
     lists:foreach(fun ({V, V1}) -> digraph:add_edge(G, V, V1) end, Edges),
     G.
-
-
--spec center(G :: digraph:graph()) -> digraph:vertex().
-%% Start from corners & remove layer-by-layer:
-center(G) ->
-    center(G, [V || V <- digraph:vertices(G), digraph:in_degree(G, V) =< 2]).
-center(_G, [V]) -> V;
-center(G, Vs) ->
-    Neighbors = lists:uniq([V1 || V <- Vs, V1 <- digraph:out_neighbours(G, V)]),
-    digraph:del_vertices(G, Vs),
-    center(G, Neighbors).
 
 
 -spec with_coordinates(G :: digraph:graph()) -> digraph:graph().
