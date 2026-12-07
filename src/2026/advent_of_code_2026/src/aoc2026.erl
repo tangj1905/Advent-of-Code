@@ -13,7 +13,7 @@ main([Day, Part]) ->
             io:format(standard_error, <<"Only parts 1 or 2 are supported.~n">>, []),
             halt(1)
     end,
-    io:format(<<"Solution: ~b~n">>, [Res]),
+    io:format(<<"Solution: ~p~n">>, [Res]),
     io:format(<<"Finished in ~.3f s~n">>, [Time / 1000000]);
 main(_) ->
     io:format(standard_error, <<"Usage: <day> <part>~n">>, []),
