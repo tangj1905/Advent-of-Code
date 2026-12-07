@@ -35,6 +35,7 @@ part_2(Lines) ->
     {_, {I2, J2}} = digraph:vertex(G1, <<"2">>),
     {_, {I3, J3}} = digraph:vertex(G1, <<"3">>),
     {_, {I2026, J2026}} = digraph:vertex(G1, <<"2026">>),
+    digraph:delete(G1),
     A = I2 - I1,
     B = J2 - J1,
     C = I3 - I1,
